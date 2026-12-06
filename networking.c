@@ -188,70 +188,35 @@ Experiment No :-6
 
 Program:-
 
-#include <stdio.h>
-#include <string.h>
+#include<stdio.h>
+#include<string.h>
 
 void main()
 {
-    char str[100];
-    int n, i, j, c = 0, count = 0;
-
-    printf("Enter the string: ");
-    scanf("%s", str);
-
-    printf("Enter the number of frames: ");
-    scanf("%d", &n);
-
-    int frame[n];
-
-    printf("Enter the size of frame:");
-
-    for (i = 0; i < n; i++)
+    char data[20];
+    int len, i, count = 0;
+    printf("Enter Binary Input: ");
+    scanf("%s", data);
+    len = strlen(data);
+    
+    for(i = 0; i < len; i++)
     {
-        printf("\nFrame %d size: ", i + 1);
-        scanf("%d", &frame[i]);
-    }
-
-    printf("\nNumber of frames: %d\n", n);
-
-    for (i = 0; i < n; i++)
-    {
-        printf("\nContent of frame %d: ", i + 1);
-
-        j = 0;
-        count = 0;
-
-        while (c < strlen(str) && j < frame[i])
+        if(data[i] == '1')
         {
-            printf("%c", str[c]);
-
-            if (str[c] != '\0')
-            {
-                count++;
-                c++;
-                j++;
-            }        }
-        printf("\nSize of frame %d: %d\n", i + 1, count);    } 
+            count = count + 1;
+        }
+    }
+    
+    if(count % 2 == 0)
+    {
+        printf("Input string has Even parity");
+    }
+    else
+    {
+        printf("Input string has odd parity");
+    }
+    
 }
-output:-
-Enter the string: COMPUTER
-Enter the number of frames: 3
-
-Enter the size of frame:
-Frame 1 size: 3
-Frame 2 size: 2
-Frame 3 size: 3
-
-Number of frames: 3
-
-Content of frame 1: COM
-Size of frame 1: 3
-
-Content of frame 2: PU
-Size of frame 2: 2
-
-Content of frame 3: TER
-Size of frame 3: 3
 
 ---------------------------------------------------------------------------------------------------------------------------------
 Experiment No :-7
@@ -320,8 +285,8 @@ Transmission completed.
 ---------------------------------------------------------------------------------------------------------------------------------
 Experiment No :-8
 
-Program:-
-
+Program:- 
+ Go-Back-N ARQ Protocol
 
 #include <stdio.h> int main() {
 int n, window, lost;
@@ -353,6 +318,43 @@ printf("Frame %d received. ACK %d received.\n", j, j);}}}
 printf("\nTransmission simulation completed.\n"); 
 return 0;}
 
- 
+2. Selective Repeat ARQ Protocol
 
+
+#include <stdio.h>
+ int main() {
+int n, window, lost;
+printf("Enter total number of frames: ");
+ scanf("%d", fin);
+printf("Enter window size: ");
+ scanf("%d", fiwindow);
+printf("Enter frame number to simulate loss (0 to %d): ", n - 1); 
+scanf("%d", filost);
+printf("\n--- Selective Repeat ARQ ---\n");
+for (int i = 0; i < n; i += window) 
+{ int end = i + window;
+if (end > n)
+end = n;
+printf("\nSending frames: ");
+ for (int j = i; j < end; j++)
+printf("%d ", j);
+printf("\n");
+for (int j = i; j < end; j++) 
+{ if (j == lost) {
+printf("Frame %d lost! o ACK received.\n", j);}
+ else {
+printf("Frame %d received. ACK %d received.\n", j, j);}}
+if (lost >= i fifi lost < end) 
+{ printf("Retransmitting only frame %d.\n", lost);
+ printf("Frame %d received successfully. ACK %d received.\n",lost, lost);}}
+printf("\nTransmission simulation completed.\n");
+ return 0;}
+
+
+
+
+
+
+
+Output:-
 
