@@ -1161,8 +1161,687 @@ Frames sent: 0 1 2 3
 
 ---
 
-# 8.2 Go-Back-N ARQ
+# Experiment 8.2: Go-Back-N ARQ
 
-## Definition
+## Objective
 
-Go-Back-N ARQ
+To simulate the **Go-Back-N Automatic Repeat Request** protocol and demonstrate retransmission.
+
+## Theory
+
+Go-Back-N ARQ allows the sender to transmit several frames continuously within a window.
+
+If a frame is lost or damaged:
+
+- The lost frame is not acknowledged
+- Frames after the lost frame are considered incorrect or discarded
+- The sender retransmits the lost frame and all subsequent frames in the window
+
+Example:
+
+```text
+Total frames = 6
+Window size = 3
+Lost frame = 1
+```
+
+```text
+First transmission:  0 1 2
+Second transmission: 1 2
+```
+
+Frame `0` is accepted. Frame `1` is lost. Frame `2` is discarded even if received.
+
+---
+
+## C Program
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    int n, window, lost;
+    int i, j, k, end;
+
+    printf("Enter total number of frames: ");
+    scanf("%d", &n);
+
+    printf("Enter window size: ");
+    scanf("%d", &window);
+
+    printf("Enter frame number to simulate loss (0 to %d): ",
+           n - 1);
+    scanf("%d", &lost);
+
+    printf("\n--- Go-Back-N ARQ ---\n");
+
+    for (i = 0; i < n; i += window)
+    {
+        end = i + window;
+
+        if (end > n)
+            end = n;
+
+        printf("\nSending frames: ");
+
+        for (j = i; j < end; j++)
+        {
+            printf("%d ", j);
+        }
+
+        printf("\n");
+
+        for (j = i; j < end; j++)
+        {
+            if (j == lost)
+            {
+                printf("Frame %d lost!\n", j);
+                printf("Receiver discards subsequent frames "
+                       "in this window.\n");
+
+                printf("Retransmitting frames: ");
+
+                for (k = j; k < end; k++)
+                {
+                    printf("%d ", k);
+                }
+
+                printf("\n");
+
+                for (k = j; k < end; k++)
+                {
+                    printf("Frame %d received successfully.\n", k);
+                }
+
+                break;
+            }
+            else if (j < lost)
+            {
+                printf("Frame %d received. ACK %d received.\n",
+                       j, j);
+            }
+            else
+            {
+                printf("Frame %d discarded by receiver.\n", j);
+            }
+        }
+    }
+    
+    printf("\nTransmission simulation completed.\n");
+
+    return 0;
+}
+```
+
+---
+
+## Variable Explanation
+
+| Variable | Purpose |
+|---|---|
+| `n` | Total number of frames |
+| `window` | Number of frames sent in one window |
+| `lost` | Frame number that is lost |
+| `i` | Starts each window |
+| `j` | Processes frames in the current window |
+| `k` | Processes retransmitted frames |
+| `end` | Ending index of the current window |
+
+---
+
+## Header File
+
+```c
+#include <stdio.h>
+```
+
+The `<stdio.h>` header provides:
+
+- `printf()` — displays output
+- `scanf()` — receives input
+
+---
+
+## Working
+
+### Step 1: Read the number of frames
+
+```c
+scanf("%d", &n);
+```
+
+Stores the total number of frames in `n`.
+
+Example:
+
+```text
+n = 6
+```
+
+### Step 2: Read the window size
+
+```c
+scanf("%d", &window);
+```
+
+Stores how many frames are sent together.
+
+Example:
+
+```text
+window = 3
+```
+
+### Step 3: Read the lost frame number
+
+```c
+scanf("%d", &lost);
+```
+
+Stores the frame number that will simulate a lost frame.
+
+Example:
+
+```text
+lost = 1
+```
+
+### Step 4: Divide frames into windows
+
+```c
+for (i = 0; i < n; i += window)
+```
+
+The loop moves from:
+
+```text
+0 to window
+window to 2 × window
+and so on
+```
+
+Example with `n = 6` and `window = 3`:
+
+```text
+Window 1: 0 1 2
+Window 2: 3 4 5
+```
+
+### Step 5: Calculate the end of the window
+
+```c
+end = i + window;
+```
+
+Example:
+
+```text
+i = 0
+window = 3
+end = 3
+```
+
+The actual frames sent are:
+
+```text
+0, 1, 2
+```
+
+### Step 6: Adjust the final window
+
+```c
+if (end > n)
+    end = n;
+```
+
+This prevents frames outside the available range from being processed.
+
+Example:
+
+```text
+n = 5
+window = 3
+```
+
+The windows are:
+
+```text
+0 1 2
+3 4
+```
+
+### Step 7: Display the frames
+
+```c
+for (j = i; j < end; j++)
+{
+    printf("%d ", j);
+}
+```
+
+This prints every frame in the current window.
+
+### Step 8: Simulate frame loss
+
+```c
+if (j == lost)
+```
+
+If the current frame number matches `lost`, the frame is considered lost.
+
+The program prints:
+
+```text
+Frame 1 lost!
+Receiver discards subsequent frames in this window.
+```
+
+### Step 9: Retransmit frames
+
+```c
+for (k = j; k < end; k++)
+{
+    printf("%d ", k);
+}
+```
+
+All frames from the lost frame until the end of the window are retransmitted.
+
+Example:
+
+```text
+Lost frame = 1
+Window = 0 1 2
+```
+
+Retransmission:
+
+```text
+1 2
+```
+
+### Step 10: Stop processing the old window
+
+```c
+break;
+```
+
+The `break` stops the inner loop after detecting and retransmitting the lost frame.
+
+---
+
+## Execution Example
+
+### Input
+
+```text
+Enter total number of frames: 6
+Enter window size: 3
+Enter frame number to simulate loss (0 to 5): 1
+```
+
+### Output
+
+```text
+--- Go-Back-N ARQ ---
+
+Sending frames: 0 1 2
+Frame 0 received. ACK 0 received.
+Frame 1 lost!
+Receiver discards subsequent frames in this window.
+Retransmitting frames: 1 2
+Frame 1 received successfully.
+Frame 2 received successfully.
+
+Sending frames: 3 4 5
+Frame 3 received. ACK 3 received.
+Frame 4 received. ACK 4 received.
+Frame 5 received. ACK 5 received.
+
+Transmission simulation completed.
+```
+
+---
+
+## Logic
+
+```text
+Sender sends: 0 1 2
+
+Frame 0 -> Received successfully
+Frame 1 -> Lost
+Frame 2 -> Received but discarded
+
+Sender retransmits: 1 2
+```
+
+---
+
+## Advantages
+
+- Simple receiver implementation
+- Multiple frames can be sent in one window
+- Uses sequence numbers for error control
+- Better channel utilization than Stop-and-Wait
+
+## Disadvantages
+
+- Retransmits correctly received frames
+- Wastes bandwidth
+- Lower efficiency than Selective Repeat
+- Receiver discards frames received after the lost frame
+
+---
+
+## Viva Questions
+
+### What is Go-Back-N ARQ?
+
+It is a sliding-window protocol in which the sender retransmits the lost frame and all following frames in the current window.
+
+### What is a sliding window?
+
+A sliding window is the maximum number of frames that can be transmitted before waiting for acknowledgements.
+
+### What happens when a frame is lost?
+
+The lost frame and every frame after it in the window are retransmitted.
+
+### Why are subsequent frames discarded?
+
+Because they arrive after an expected lost frame. The receiver cannot accept the order until the missing frame is received.
+
+### What is the difference between Go-Back-N and Stop-and-Wait?
+
+Stop-and-Wait sends only one frame at a time and waits for acknowledgement.
+
+Go-Back-N sends multiple frames in a window.
+
+### What is the difference between Go-Back-N and Selective Repeat?
+
+Go-Back-N retransmits the lost frame and subsequent frames.
+
+Selective Repeat retransmits only the lost frame.
+
+### What is a window size?
+
+It is the number of frames the sender is allowed to transmit before stopping or waiting for acknowledgements.
+
+---
+
+# Experiment 8.3: Selective Repeat ARQ
+
+## Objective
+
+To simulate the **Selective Repeat Automatic Repeat Request** protocol and demonstrate retransmission.
+
+## Theory
+
+Selective Repeat ARQ sends several frames continuously in a window.
+
+If a frame is lost or damaged:
+
+- Only that frame is retransmitted
+- Successfully received frames are retained
+- Out-of-order frames are stored by the receiver
+- Frames are delivered in correct order
+
+Example:
+
+```text
+Window: 0 1 2
+Lost frame: 1
+Retransmit only: 1
+```
+
+---
+
+## C Program
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    int n, window, lost;
+    int i, j, end;
+
+    printf("Enter total number of frames: ");
+    scanf("%d", &n);
+
+    printf("Enter window size: ");
+    scanf("%d", &window);
+
+    printf("Enter frame number to simulate loss (0 to %d): ",
+           n - 1);
+    scanf("%d", &lost);
+
+    printf("\n--- Selective Repeat ARQ ---\n");
+
+    for (i = 0; i < n; i += window)
+    {
+        end = i + window;
+
+        if (end > n)
+            end = n;
+
+        printf("\nSending frames: ");
+
+        for (j = i; j < end; j++)
+        {
+            printf("%d ", j);
+        }
+
+        printf("\n");
+
+        for (j = i; j < end; j++)
+        {
+            if (j == lost)
+            {
+                printf("Frame %d lost! No ACK received.\n", j);
+            }
+            else
+            {
+                printf("Frame %d received. ACK %d received.\n",
+                       j, j);
+            }
+        }
+
+        if (lost >= i && lost < end)
+        {
+            printf("Retransmitting only frame %d.\n", lost);
+            printf("Frame %d received successfully. "
+                   "ACK %d received.\n",
+                   lost, lost);
+        }
+    }
+
+    printf("\nTransmission simulation completed.\n");
+
+    return 0;
+}
+```
+
+---
+
+## Variable Explanation
+
+| Variable | Purpose |
+|---|---|
+| `n` | Total number of frames |
+| `window` | Size of each transmission window |
+| `lost` | Lost frame number |
+| `i` | Start of the current window |
+| `j` | Processes frames in the window |
+| `end` | End of the current window |
+
+---
+
+## Working
+
+### Divide frames into windows
+
+```c
+for (i = 0; i < n; i += window)
+```
+
+For:
+
+```text
+n = 6
+window = 3
+```
+
+the windows are:
+
+```text
+0 1 2
+3 4 5
+```
+
+### Check whether the frame is lost
+
+```c
+if (j == lost)
+```
+
+The lost frame is not acknowledged.
+
+For every other frame:
+
+```c
+else
+{
+    printf("Frame %d received. ACK %d received.\n", j, j);
+}
+```
+
+the frame is considered successfully received.
+
+### Retransmit only the lost frame
+
+```c
+if (lost >= i && lost < end)
+```
+
+This condition checks whether the lost frame belongs to the current window.
+
+```c
+printf("Retransmitting only frame %d.\n", lost);
+```
+
+Only the lost frame is retransmitted.
+
+---
+
+## Execution Example
+
+### Input
+
+```text
+Enter total number of frames: 6
+Enter window size: 3
+Enter frame number to simulate loss (0 to 5): 1
+```
+
+### Output
+
+```text
+--- Selective Repeat ARQ ---
+
+Sending frames: 0 1 2
+Frame 0 received. ACK 0 received.
+Frame 1 lost! No ACK received.
+Frame 2 received. ACK 2 received.
+Retransmitting only frame 1.
+Frame 1 received successfully. ACK 1 received.
+
+Sending frames: 3 4 5
+Frame 3 received. ACK 3 received.
+Frame 4 received. ACK 4 received.
+Frame 5 received. ACK 5 received.
+
+Transmission simulation completed.
+```
+
+---
+
+## Logic
+
+```text
+Sender sends: 0 1 2
+
+Frame 0 -> Accepted
+Frame 1 -> Lost
+Frame 2 -> Accepted
+
+Sender retransmits only: 1
+```
+
+---
+
+## Advantages
+
+- Only lost frames are retransmitted
+- Efficient use of bandwidth
+- Higher throughput than Go-Back-N
+- Successfully received out-of-order frames are preserved
+
+## Disadvantages
+
+- Receiver is more complex
+- Requires receiver buffering
+- Individual acknowledgements are required
+- Frames must be reordered before delivery
+
+---
+
+## Viva Questions
+
+### What is Selective Repeat ARQ?
+
+Selective Repeat ARQ retransmits only damaged or lost frames while successfully received frames are retained.
+
+### What happens to correctly received frames after a lost frame?
+
+They are stored in the receiver buffer and delivered in correct order when the missing frame arrives.
+
+### What is the main advantage of Selective Repeat?
+
+It avoids retransmitting frames that were received successfully.
+
+### Is Go-Back-N more complex or Selective Repeat?
+
+Selective Repeat is more complex because it requires buffering and individual frame tracking.
+
+### What is the main disadvantage of Selective Repeat?
+
+It requires more receiver memory and more complex sequence control.
+
+---
+
+# Go-Back-N vs Selective Repeat
+
+| Feature | Go-Back-N | Selective Repeat |
+|---|---|---|
+| Lost frame retransmission | Lost frame and later frames | Lost frame only |
+| Receiver complexity | Low | High |
+| Sender complexity | Moderate | High |
+| Buffer requirement | Low | High |
+| Bandwidth utilization | Moderate | High |
+| Out-of-order frames | Discarded | Buffered |
+| Retransmission efficiency | Lower | Higher |
+| ACK | Cumulative or individual | Individual |
+
+---
+
+# Final Viva Answer
+
+## Go-Back-N
+
+> When a frame is lost in Go-Back-N ARQ, the sender retransmits the lost frame and all following frames in the same window.
+
+## Selective Repeat
+
+> When a frame is lost in Selective Repeat ARQ, the sender retransmits only that frame. The receiver stores and buffers other correctly received frames.
