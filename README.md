@@ -1,422 +1,589 @@
-# networking
-networking
-I’ll inspect `networking.c` from the repository and draft the README based exactly on that file.# Networking Practical File – README
+# Networking Practical File
 
-## 1. Introduction
+## Practical 1: Study of LAN, MAN, WAN, and Networking Devices
 
-This file contains multiple networking practicals:
+### 1. Local Area Network (LAN)
 
-- **Experiment 2:** Basic networking commands
-- **Experiment 3:** Data framing
-- **Experiment 4:** Hamming distance
-- **Experiment 5:** Bit stuffing
-- **Experiment 6:** Even and odd parity
-- **Experiment 7:** Stop-and-Wait ARQ simulation
-- **Experiment 8:** Go-Back-N and Selective Repeat ARQ concepts
+A **Local Area Network (LAN)** connects devices within a limited area such as a room, laboratory, office, building, or campus.
 
-This README explains the programs in beginner-friendly detail.
+**Examples:**
+
+- Computers connected in a college computer laboratory
+- Devices connected to a home Wi-Fi router
+- Systems connected to an office network
+- Communication between computers in a library
+
+**Characteristics:**
+
+- Covers a small geographical area
+- Usually has high data transfer speed
+- Has low transmission delay
+- Mainly uses Ethernet cables or Wi-Fi
+- Owned and managed by a person or organization
+- Cheaper to establish than WAN
+
+**Common LAN technologies:**
+
+- Ethernet
+- Wi-Fi
+- Token Ring
+- Fibre Channel
+
+**Advantages:**
+
+- Fast communication
+- Easy sharing of files and resources
+- Lower error rate
+- Printers and storage devices can be shared
+- Simple maintenance within one building or campus
+
+**Disadvantages:**
+
+- Limited distance coverage
+- May become slow if too many devices are connected
+- Security is required to prevent unauthorized access
+- Failure of the main network device can affect the entire network
 
 ---
 
-## 2. Basic Networking Concepts
+### 2. Metropolitan Area Network (MAN)
 
-### What is a Network?
+A **Metropolitan Area Network (MAN)** connects multiple networks located within a city or metropolitan area.
 
-A **computer network** is a group of computers and devices connected to exchange data.
+**Examples:**
 
-Examples:
+- Network used by a college campus spread across multiple buildings
+- Cable television network
+- City-wide internet service
+- Bank branches connected within a city
+- Government offices connected across a city
 
-- Home Wi-Fi
-- College campus network
+**Characteristics:**
+
+- Larger than a LAN
+- Smaller than a WAN
+- Covers a city or nearby areas
+- Faster than many WAN connections
+- Can connect multiple LANs
+- Often uses fiber-optic cables or wireless links
+
+**Advantages:**
+
+- High-speed communication across a city
+- Efficiently connects offices and institutions
+- Provides centralized services
+- Better coverage than LAN
+- Useful for sharing city-wide resources
+
+**Disadvantages:**
+
+- More expensive than LAN
+- Requires complex setup
+- Maintenance is difficult
+- Security and privacy management are more important
+
+---
+
+### 3. Wide Area Network (WAN)
+
+A **Wide Area Network (WAN)** connects networks over large geographical areas such as countries or continents.
+
+**Examples:**
+
 - Internet
-- Bluetooth network
-- Local Area Network (LAN)
+- A bank connecting branches across India
+- Railway reservation system
+- International organization connecting offices
+- Cloud services
 
-### What is Data Transmission?
+**Characteristics:**
 
-Data transmission means sending information from a sender to a receiver.
+- Covers a very large area
+- Connects several LANs and MANs
+- Usually has lower speed than LAN
+- Uses public or leased communication links
+- Has higher delay because of long-distance transmission
+- Often managed by telecommunication companies
 
-It requires:
+**Technologies used in WAN:**
 
-- A sender
-- A receiver
-- A transmission medium
-- A protocol
-- Addressing
+- MPLS
+- Leased lines
+- Frame Relay
+- ATM
+- Satellite communication
+- Cellular networks
+- VPN
 
-### What is a Protocol?
+**Advantages:**
 
-A protocol is a set of rules that determines:
+- Global communication
+- Centralized data and resources
+- Remote access to information
+- Large organizations can connect all branches
+- Supports cloud computing and online services
 
-- How data is transmitted
-- How it is formatted
-- How errors are detected
-- How receivers confirm successful delivery
+**Disadvantages:**
 
-Examples include **TCP, UDP, ARP, HTTP, DNS and ICMP**.
+- High installation and maintenance cost
+- Slower than LAN
+- Higher propagation delay
+- Higher possibility of congestion
+- Requires strong security measures
+- Maintenance depends partly on service providers
 
 ---
 
-# Experiment 2: Study of Basic Networking Commands
+### 4. Comparison of LAN, MAN, and WAN
 
-## 2.1 `hostname`
+| Feature | LAN | MAN | WAN |
+|---|---|---|---|
+| Full form | Local Area Network | Metropolitan Area Network | Wide Area Network |
+| Coverage area | Room, building, or campus | City or metropolitan area | Country or world |
+| Data transfer speed | Very high | High | Low to high |
+| Transmission delay | Low | Medium | High |
+| Ownership | Single organization or user | Organization or service provider | Multiple organizations and providers |
+| Setup cost | Low | Medium | High |
+| Maintenance | Easy | Moderate | Difficult |
+| Error rate | Low | Moderate | Higher |
+| Examples | Computer lab, office, home network | City network, cable TV network | Internet, bank network |
 
-### Purpose
+---
 
-Displays the name of the current computer.
+### 5. Networking Devices
 
-### Command
+#### Hub
 
-```cmd
+A **hub** is a basic networking device that receives a data frame on one port and broadcasts it to all other ports.
+
+**Characteristics:**
+
+- Works at the physical layer
+- Sends data to every connected device
+- Cannot identify the destination
+- Causes more collisions
+- Mostly used in older networks
+- Not intelligent
+
+**Advantage:**
+
+- Simple and inexpensive
+
+**Disadvantage:**
+
+- Unnecessary traffic and poor security
+
+---
+
+#### Switch
+
+A **switch** sends data only to the intended receiving device instead of broadcasting it to every device.
+
+**Characteristics:**
+
+- Works at the data link layer
+- Uses MAC addresses
+- Maintains a MAC address table
+- Creates separate communication paths
+- Supports full-duplex communication
+- Reduces collisions
+
+**Advantage:**
+
+- Faster and more secure than a hub
+
+**Disadvantage:**
+
+- More expensive than a hub
+
+---
+
+#### Router
+
+A **router** is used to connect two or more different networks and forward packets based on IP addresses.
+
+**Characteristics:**
+
+- Works at the network layer
+- Uses IP addresses
+- Determines the best path for a packet
+- Can connect a LAN to the Internet
+- Performs routing
+
+**Advantage:**
+
+- Connects networks and selects the best route
+
+**Disadvantage:**
+
+- More expensive and complex than a hub or switch
+
+---
+
+#### Modem
+
+A **modem** converts digital data into analog signals for transmission and converts received analog signals back into digital data.
+
+**Functions:**
+
+- Modulation
+- Demodulation
+- Provides Internet connectivity through a telephone, cable, or other medium
+
+**Modulation:** Converting digital data into an analog signal.
+
+**Demodulation:** Converting an analog signal back into digital data.
+
+**Example:**
+
+A modem may receive Internet data through a telephone or cable line and convert it for a computer network.
+
+---
+
+#### Repeater
+
+A **repeater** receives a weak signal, amplifies it, and retransmits it.
+
+**Characteristics:**
+
+- Works at the physical layer
+- Increases transmission distance
+- Cannot change the data
+- Used for wired and wireless networks
+
+**Advantage:**
+
+- Compensates for signal loss
+
+**Disadvantage:**
+
+- Amplifies noise along with the original signal
+
+---
+
+#### Bridge
+
+A **bridge** connects two or more network segments and forwards data based on MAC addresses.
+
+**Characteristics:**
+
+- Works at the data link layer
+- Divides a network into segments
+- Filters traffic
+- Does not generally forward broadcast traffic
+- Reduces unnecessary traffic
+
+**Advantage:**
+
+- Separates network sections and reduces collisions
+
+**Disadvantage:**
+
+- Less flexible than a switch
+
+---
+
+#### Gateway
+
+A **gateway** connects networks that use different protocols or architectures.
+
+**Characteristics:**
+
+- Works at multiple OSI layers
+- Performs protocol conversion
+- Converts data formats and communication rules
+- Used between dissimilar networks
+
+**Example:**
+
+A gateway can allow a local network to communicate with a network using another protocol.
+
+---
+
+#### Network Interface Card (NIC)
+
+A **Network Interface Card** is hardware that allows a computer or other device to connect to a network.
+
+**Functions:**
+
+- Adds a physical network address such as a MAC address
+- Transforms computer data into network frames
+- Sends and receives frames
+- Provides a wired or wireless network interface
+
+**Examples:**
+
+- Ethernet card
+- Wireless Wi-Fi adapter
+- Fibre channel adapter
+
+---
+
+### 6. Other Networking Devices
+
+#### Access Point
+
+An **access point** allows wireless devices to connect to a wired network.
+
+#### Firewall
+
+A **firewall** allows or blocks network traffic according to security rules.
+
+#### Server
+
+A **server** provides services such as file storage, printing, websites, email, or authentication to clients.
+
+#### Wireless Access Point
+
+It converts wireless radio signals into a form that the wired network can use.
+
+---
+
+### 7. Viva Questions and Answers
+
+**Q1. What is a network?**  
+A network is a collection of devices that communicate and exchange data with each other.
+
+**Q2. What is LAN?**  
+LAN is a network that covers a small area such as a room or building.
+
+**Q3. What is MAN?**  
+MAN is a network that covers a city or metropolitan area.
+
+**Q4. What is WAN?**  
+WAN is a network that covers large geographical areas such as countries or continents.
+
+**Q5. What is the difference between a hub and a switch?**  
+A hub broadcasts data to every port, whereas a switch sends data only to the destination device.
+
+**Q6. What is the function of a router?**  
+A router forwards packets between different networks using IP addresses.
+
+**Q7. What is the function of a repeater?**  
+A repeater regenerates or amplifies a weak signal.
+
+**Q8. What is the function of a bridge?**  
+A bridge connects network segments and forwards frames using MAC addresses.
+
+**Q9. What is the function of a gateway?**  
+A gateway connects networks using different protocols and converts communication formats.
+
+**Q10. Where does a NIC work?**  
+A NIC provides the hardware interface that connects a computer to a network.
+
+---
+
+## Practical 2: Study of Basic Networking Commands
+
+### Hostname
+
+Displays the name assigned to the computer.
+
+```bash
 hostname
 ```
 
-### Example
+### IPConfig
 
-```text
-DESKTOP-123ABC
-```
+Displays the computer's IP configuration.
 
-### Viva Explanation
-
-The hostname is a unique name used to identify a device on a network. It is mainly used for network administration and local device identification.
-
----
-
-## 2.2 `ipconfig`
-
-### Purpose
-
-Displays basic information about the network adapters of the Windows computer.
-
-### Command
-
-```cmd
+```bash
 ipconfig
 ```
 
-### Information Displayed
+Use `ipconfig /all` to display detailed information including:
 
 - IPv4 address
 - Subnet mask
 - Default gateway
+- DNS servers
+- MAC address
+- DHCP status
+- Lease information
 
-### Example
-
-```text
-IPv4 Address. . . . . . . . . . : 192.168.1.10
-Subnet Mask . . . . . . . . . . : 255.255.255.0
-Default Gateway . . . . . . . : 192.168.1.1
-```
-
-### Viva Explanation
-
-The IPv4 address identifies the device on a network. The subnet mask determines the network portion of the address. The default gateway is the router used to communicate outside the local network.
-
----
-
-## 2.3 `ipconfig /all`
-
-### Purpose
-
-Displays detailed information about all network configurations.
-
-### Command
-
-```cmd
+```bash
 ipconfig /all
 ```
 
-### Information Displayed
+### Getmac
 
-- Hostname
-- Physical MAC address
-- DHCP status
-- DNS servers
-- IPv4 address
-- IPv6 address
-- Network adapter details
-- DHCP server
-- Lease information
+Displays the MAC addresses and the corresponding network adapters.
 
-### Viva Explanation
-
-`/all` provides more detailed information than the normal `ipconfig` command.
-
----
-
-## 2.4 `getmac`
-
-### Purpose
-
-Displays the MAC address of the network adapter.
-
-### Command
-
-```cmd
+```bash
 getmac
 ```
 
-### What is a MAC Address?
+A **MAC address** is a physical address assigned to a network interface.
 
-MAC means **Media Access Control**.
+### Tracert
 
-A MAC address is a hardware address assigned to a network interface card.
+Shows the route taken by packets to reach a destination.
 
-Example:
-
-```text
-A8-5E-45-12-34-56
-```
-
-### Viva Explanation
-
-The MAC address is normally 48 bits long and operates at the data link layer. It is used for communication inside a local network.
-
----
-
-## 2.5 `ping`
-
-### Purpose
-
-Checks whether another host is reachable.
-
-### Command
-
-```cmd
-ping google.com
-```
-
-or:
-
-```cmd
-ping 8.8.8.8
-```
-
-### What Happens?
-
-The computer sends ICMP Echo Request messages.
-
-The destination responds with ICMP Echo Reply messages.
-
-### Output Information
-
-- Round-trip time
-- Packet loss
-- Minimum, maximum and average time
-- Whether the destination is reachable
-
-### Example
-
-```text
-Reply from 142.250.182.78: bytes=32 time=24ms TTL=117
-```
-
-### Viva Explanation
-
-Ping verifies network connectivity, host availability and approximate network delay.
-
----
-
-## 2.6 `tracert`
-
-The file contains `Tracer`, but the Windows command is normally:
-
-```cmd
+```bash
 tracert google.com
 ```
 
-### Purpose
+It displays each intermediate router as a hop.
 
-Displays the path taken by packets to reach a destination.
+**Examples:**
 
-### Viva Explanation
-
-It shows the intermediate routers or hops between the local computer and the destination.
-
-For example:
-
-```text
-1 192.168.1.1
-2 10.10.10.1
-3 142.250.182.78
+```bash
+tracert 8.8.8.8
+tracert google.com
 ```
 
-### Information Gained
+### ARP
 
-- Number of hops
-- IP address of each router
-- Response time
-- Routing problems
+Displays or modifies the Address Resolution Protocol cache.
 
----
-
-## 2.7 `pathping`
-
-### Purpose
-
-Combines the features of `ping` and `tracert`.
-
-### Command
-
-```cmd
-pathping google.com
-```
-
-### Viva Explanation
-
-It identifies packet loss and network delay for each router along the route.
-
-It usually takes longer to execute because it sends packets over a period of time.
-
----
-
-## 2.8 `nslookup`
-
-The file spells it as `nsloolup`, but the correct command is:
-
-```cmd
-nslookup google.com
-```
-
-### Purpose
-
-Finds DNS information for a domain name.
-
-### What is DNS?
-
-DNS means **Domain Name System**.
-
-It converts domain names into IP addresses.
-
-Example:
-
-```text
-google.com -> 142.250.182.78
-```
-
-### Viva Explanation
-
-Computers communicate using IP addresses, but humans prefer domain names. DNS acts as an address directory and converts names into IP addresses.
-
----
-
-## 2.9 `netstat`
-
-### Purpose
-
-Displays active network connections and listening ports.
-
-### Command
-
-```cmd
-netstat
-```
-
-### Common Commands
-
-```cmd
-netstat -a
-netstat -n
-netstat -an
-netstat -b
-```
-
-### Information Displayed
-
-- Active connections
-- Protocol
-- Local address
-- Foreign address
-- Connection state
-- Listening ports
-- Process information
-
-### Viva Explanation
-
-`netstat` helps diagnose network connections, open ports and active communication.
-
----
-
-## 2.10 `arp`
-
-### Purpose
-
-Displays the ARP cache.
-
-### Command
-
-```cmd
+```bash
 arp -a
 ```
 
-### What is ARP?
+It maps IP addresses to MAC addresses on the local network.
 
-ARP means **Address Resolution Protocol**.
+### Ping
 
-It converts an IPv4 address into a MAC address.
+Tests whether another host is reachable and measures response time.
 
-Example:
-
-```text
-IP Address: 192.168.1.1
-MAC Address: 00-11-22-33-44-55
+```bash
+ping google.com
 ```
 
-### Viva Explanation
+It sends ICMP echo request packets and waits for echo reply packets.
 
-When a device knows a destination IPv4 address but needs the MAC address for local delivery, it uses ARP.
+**Uses:**
 
----
+- Check Internet connectivity
+- Check host availability
+- Measure round-trip time
+- Diagnose network problems
 
-## 2.11 `systeminfo`
+### PathPing
 
-### Purpose
+Combines the functions of `ping` and `tracert`.
+
+```bash
+pathping google.com
+```
+
+It checks packet loss and network latency at each hop.
+
+### Nslookup
+
+Displays DNS information and resolves a domain name to an IP address.
+
+```bash
+nslookup google.com
+```
+
+It may be:
+
+- A domain name resolution command
+- A DNS diagnostic tool
+- An interactive DNS utility
+
+### Netstat
+
+Displays network connections and port information.
+
+```bash
+netstat
+```
+
+Common options:
+
+```bash
+netstat -a
+netstat -n
+netstat -an
+netstat -r
+```
+
+**Use:**
+
+- View active connections
+- Find listening ports
+- Display routing table
+- Identify network usage
+
+### SystemInfo
 
 Displays detailed information about the Windows system.
 
-### Command
-
-```cmd
+```bash
 systeminfo
 ```
 
-### Information Displayed
+It provides:
 
-- Operating system name
+- Host name
+- Operating system
 - OS version
-- System manufacturer
 - Processor
-- Physical memory
-- Network card information
-- System installation date
+- Installed memory
+- Network configuration
 - System boot time
-- Domain or workgroup
-
-### Viva Explanation
-
-This command provides a complete system configuration report useful for administration and troubleshooting.
+- Registered owner
+- System type
 
 ---
 
-# Experiment 3: Frame Division
+### Viva Questions and Answers
 
-## 3.1 Objective
+**Q1. What is hostname?**  
+It is the name assigned to a computer on the network.
 
-To divide a string into parts called frames according to frame sizes entered by the user.
+**Q2. What is IP address?**  
+It is a logical address used to identify a device on a network.
 
-Example:
+**Q3. What is MAC address?**  
+It is a hardware address assigned to a network interface.
 
-```text
-String: COMPUTER
-Frame sizes: 3, 2, 3
-Frames:
-COM
-PU
-TER
-```
+**Q4. What does ping do?**  
+Ping tests connectivity and response time by sending ICMP packets.
 
-## 3.2 Complete Program
+**Q5. What is the difference between ping and tracert?**  
+Ping checks end-to-end connectivity, while tracert shows the path taken by packets.
+
+**Q6. What is nslookup used for?**  
+It is used to query DNS and find the IP address associated with a domain name.
+
+**Q7. What is netstat used for?**  
+It displays active connections, listening ports, statistics, and routing information.
+
+---
+
+## Practical 3: Frame Transmission Program
+
+### Aim
+
+To divide a string into frames according to the specified frame sizes.
+
+### Theory
+
+A frame is a block of data transmitted between network devices. The program receives:
+
+- One input string
+- Number of frames
+- Size of each frame
+
+It then divides the string sequentially.
+
+### Algorithm
+
+1. Read the input string.
+2. Read the number of frames.
+3. Read the size of each frame.
+4. Initialize a character position counter to zero.
+5. For every frame:
+   - Print the frame number.
+   - Read characters beginning from the current position.
+   - Continue until the frame size is reached or the string ends.
+   - Print the size of the frame.
+   - Move to the next frame.
+
+### Program
 
 ```c
 #include <stdio.h>
@@ -469,120 +636,71 @@ void main()
 }
 ```
 
-## 3.3 Header Files
-
-### `#include <stdio.h>`
-
-Provides input and output functions:
-
-- `printf()`
-- `scanf()`
-
-### `#include <string.h>`
-
-Provides string functions:
-
-- `strlen()`
-
-## 3.4 Variable Explanation
-
-| Variable | Purpose |
-|---|---|
-| `str` | Stores the input string |
-| `n` | Stores the number of frames |
-| `frame[n]` | Stores each frame size |
-| `i` | Outer-loop counter |
-| `j` | Current characters printed in a frame |
-| `c` | Global index in the original string |
-| `count` | Number of characters in the current frame |
-
-## 3.5 Execution Flow
-
-1. Read the input string.
-2. Read the number of frames.
-3. Create an integer array for frame sizes.
-4. Read one size for each frame.
-5. Process each frame.
-6. Print characters from the string.
-7. Move to the next frame.
-8. Continue until all frames are printed or the string ends.
-
-## 3.6 Example Explanation
-
-Input:
+### Output
 
 ```text
-COMPUTER
-3
-3 2 3
+Enter the string: COMPUTER
+Enter the number of frames: 3
+
+Enter the size of frame:
+Frame 1 size: 3
+Frame 2 size: 2
+Frame 3 size: 3
+
+Number of frames: 3
+
+Content of frame 1: COM
+Size of frame 1: 3
+
+Content of frame 2: PU
+Size of frame 2: 2
+
+Content of frame 3: TER
+Size of frame 3: 3
 ```
 
-`c` starts at `0`.
+### Result
 
-Frame 1:
-
-- `j < 3`
-- Prints indexes `0`, `1`, `2`
-- Output: `COM`
-
-Frame 2:
-
-- `j < 2`
-- Prints indexes `3`, `4`
-- Output: `PU`
-
-Frame 3:
-
-- `j < 3`
-- Prints indexes `5`, `6`, `7`
-- Output: `TER`
-
-## 3.7 Important Limitation
-
-The frame sizes must not exceed the total characters remaining.
-
-For example, if the string contains 5 characters and frame sizes are `4` and `3`, the output may not completely match the requested frames.
-
-The sum of frame sizes should therefore be equal to or greater than needed, while the program should ideally stop when the string ends.
+The input string was divided into frames according to the given frame sizes.
 
 ---
 
-# Experiment 4: Hamming Distance
+## Practical 4: Hamming Distance
 
-## 4.1 Objective
+### Aim
 
-To find the number of positions at which two strings differ.
+To calculate the Hamming distance between two strings of equal length.
 
-## 4.2 Definition
+### Theory
 
-Hamming distance is the number of character positions where two strings of equal length have different values.
+Hamming distance is the number of positions at which two strings differ.
 
-Example:
+**Example:**
 
 ```text
 1011101
 1001001
-```
+   ^  ^
 
-Compare position by position:
-
-```text
-Position: 1 2 3 4 5 6 7
-String 1: 1 0 1 1 1 0 1
-String 2: 1 0 0 1 0 0 1
-Difference:       *
-          * 
-```
-
-Differences occur at positions 3 and 5.
-
-Therefore:
-
-```text
+Differences = 2
 Hamming Distance = 2
 ```
 
-## 4.3 Complete Program
+Hamming distance is mainly used in error detection and coding.
+
+### Algorithm
+
+1. Enter the first string.
+2. Enter the second string.
+3. Find the length of both strings.
+4. If lengths are unequal, display an invalid message.
+5. If lengths are equal:
+   - Start from the first character.
+   - Compare characters at the same position.
+   - Increase the counter when characters differ.
+6. Display the Hamming distance.
+
+### Program
 
 ```c
 #include <stdio.h>
@@ -620,72 +738,50 @@ void main()
 }
 ```
 
-## 4.4 Variable Explanation
-
-| Variable | Purpose |
-|---|---|
-| `str1` | Stores the first string |
-| `str2` | Stores the second string |
-| `distance` | Stores the number of mismatches |
-| `c` | Stores the length of the string |
-| `i` | Loop counter |
-
-## 4.5 Execution Flow
-
-1. Read the first string.
-2. Read the second string.
-3. Compare their lengths.
-4. If lengths are different, print an invalid message.
-5. If lengths are equal:
-   - Start from index `0`
-   - Compare characters at the same index
-   - Increment distance if they differ
-6. Print the final distance.
-
-## 4.6 Example Output
+### Output
 
 ```text
 Enter 1st string: 1011101
 Enter 2nd string of same size: 1001001
 
 Hamming Distance = 2
-```
+``>
 
-## 4.7 Viva Questions
+### Result
 
-### What is Hamming distance?
-
-It is the number of positions at which two strings of equal length differ.
-
-### Which networking concept uses Hamming distance?
-
-It is used in coding theory and error detection/correction.
-
-### Can Hamming distance be found for strings of different lengths?
-
-No. The strings must have equal lengths.
-
-### What is the minimum Hamming distance of identical strings?
-
-The distance is `0`.
+The Hamming distance was calculated as 2.
 
 ---
 
-# Experiment 5: Bit Stuffing
+## Practical 5: Bit Stuffing
 
-## 5.1 Objective
+### Aim
 
-To insert an extra `0` after every sequence of five consecutive `1` bits.
+To perform bit stuffing on a binary string.
 
-## 5.2 Why is Bit Stuffing Used?
+### Theory
 
-Bit stuffing prevents special flag patterns from appearing inside the data.
+**Bit stuffing** adds an extra zero after five consecutive ones.
 
-For example, if `01111110` is used as a flag, a data sequence containing five consecutive `1` bits could be confused with that flag.
+The purpose is to prevent the receiver from confusing data containing the flag pattern `01111110` with the actual ending flag.
 
-Bit stuffing solves this by inserting a `0` after five consecutive `1` bits.
+**Flag:** `01111110`
 
-## 5.3 Complete Program
+### Procedure
+
+1. Read the binary string.
+2. Maintain a counter for consecutive ones.
+3. For every zero:
+   - Append it to the output.
+   - Reset the counter.
+4. For every one:
+   - Append it to the output.
+   - Increase the counter.
+   - When the counter reaches five:
+     - Append a stuffed zero.
+     - Reset the counter.
+
+### Program
 
 ```c
 #include <stdio.h>
@@ -727,105 +823,64 @@ int main()
 }
 ```
 
-## 5.4 Variable Explanation
-
-| Variable | Purpose |
-|---|---|
-| `data` | Stores the original binary string |
-| `stuffedData` | Stores the output after stuffing |
-| `count` | Counts consecutive `1` bits |
-| `i` | Loop counter |
-
-## 5.5 Algorithm
-
-1. Read the binary input.
-2. Initialize the consecutive-one counter to `0`.
-3. For every character:
-   - If it is `1`, append `1` and increment the counter.
-   - If the counter becomes `5`, append `0` and reset it.
-   - If it is `0`, append `0` and reset the counter.
-4. Print the stuffed data.
-
-## 5.6 Example Execution
-
-Input:
+### Output
 
 ```text
-1111101111110
+Enter the binary string: 1111101111110
+
+Bit stuffed data is: 111110011111010
+Bit stuffing is SUCCESSFULLY RUN!
 ```
 
-The first five `1`s become:
+### Explanation
 
-```text
-11111
-```
+For `111110`:
 
-The program inserts `0`:
+- Five consecutive ones are detected.
+- A zero is added:
+  `1111100`
 
-```text
-111110
-```
+For `11111`:
 
-Then it processes:
+- The next one count becomes five.
+- A zero is inserted:
+  `111110`
 
-```text
-11111
-```
-
-and inserts another `0`.
-
-The final output is:
+The output is:
 
 ```text
 111110011111010
 ```
 
-## 5.7 Logic of Consecutive Ones
+### Result
 
-```text
-Input: 1111101111110
-       ───── 1  ─────
-             0
-
-Final:
-111110011111010
-```
-
-## 5.8 Viva Questions
-
-### What is bit stuffing?
-
-It is the process of inserting an extra bit into data to prevent confusion with control patterns.
-
-### Why is `0` inserted?
-
-It breaks every sequence of five consecutive `1` bits.
-
-### At what layer is bit stuffing used?
-
-It is commonly associated with data link layer framing.
-
-### What is the stuffed bit?
-
-The inserted extra `0` is called the stuffed bit.
-
-### When is bit stuffing performed?
-
-At the sender before transmission.
-
-### How is stuffed data restored?
-
-The receiver removes the extra `0` after five consecutive `1` bits.
+The extra zero was successfully inserted after every five consecutive ones.
 
 ---
 
-# Experiment 6: Even and Odd Parity
+## Practical 6: Parity Check
 
-## 6.1 Objective
+### Aim
 
-To count the number of `1` bits in a binary string and determine whether they form even or odd parity.
+To check whether a binary input string has even or odd parity.
 
-## 6.2 Complete Program
+### Theory
+
+Parity is used for detecting one-bit errors.
+
+- **Even parity:** The total number of ones is even.
+- **Odd parity:** The total number of ones is odd.
+
+### Algorithm
+
+1. Read the binary input.
+2. Initialize count to zero.
+3. Traverse every character.
+4. Increase the count for every `1`.
+5. If count is even, print even parity.
+6. Otherwise, print odd parity.
+
+### Program
 
 ```c
 #include <stdio.h>
@@ -858,149 +913,59 @@ void main()
         printf("Input string has odd parity");
     }
 }
-```
+``>
 
-## 6.3 What is Parity?
+### Result
 
-Parity is a simple method for detecting errors during transmission.
+The program determines whether the number of ones is even or odd.
 
-It checks whether the number of `1` bits is even or odd.
-
-## 6.4 Even Parity
-
-An even number of `1` bits means even parity.
-
-Example:
+### Example
 
 ```text
-101100
+Input: 10110
+Number of ones: 3
+Result: Odd parity
 ```
-
-Number of `1` bits:
 
 ```text
-1 + 1 + 1 = 3
+Input: 101101
+Number of ones: 4
+Result: Even parity
 ```
-
-Wait, `101100` contains:
-
-- `1` at positions 1
-- `0` at position 2
-- `1` at position 3
-- `1` at position 4
-- `0` at position 5
-- `0` at position 6
-
-The count is `3`, so it has **odd parity**.
-
-Example with even parity:
-
-```text
-101101
-```
-
-Number of `1` bits = `4`
-
-Therefore, it has even parity.
-
-## 6.5 Odd Parity
-
-An odd number of `1` bits means odd parity.
-
-Example:
-
-```text
-11101
-```
-
-Number of `1` bits = `4` because there are four ones, so this is even parity.
-
-Example with odd parity:
-
-```text
-1111
-```
-
-Count = `4`, which is even.
-
-```text
-111
-```
-
-Count = `3`, which is odd.
-
-## 6.6 Program Logic
-
-```c
-if (count % 2 == 0)
-```
-
-The `%` operator gives the remainder after division.
-
-- If the remainder is `0`, the count is even.
-- If the remainder is `1`, the count is odd.
-
-## 6.7 Viva Questions
-
-### What is parity?
-
-Parity is a method of checking whether the number of `1` bits is even or odd.
-
-### What is even parity?
-
-The total number of `1` bits is even.
-
-### What is odd parity?
-
-The total number of `1` bits is odd.
-
-### How does parity detect errors?
-
-If a single bit changes:
-
-- Even parity may become odd
-- Odd parity may become even
-
-The receiver can detect this mismatch.
-
-### Can parity detect every error?
-
-No.
-
-It cannot reliably detect:
-
-- Two-bit errors
-- An even number of bit changes
-- Certain combinations of multiple errors
 
 ---
 
-# Experiment 7: Stop-and-Wait ARQ
+## Practical 7: Stop-and-Wait ARQ
 
-## 7.1 Objective
+### Aim
 
-To simulate Stop-and-Wait Automatic Repeat Request transmission.
+To simulate the Stop-and-Wait Automatic Repeat Request protocol.
 
-## 7.2 What is ARQ?
+### Theory
 
-ARQ means **Automatic Repeat Request**.
+In **Stop-and-Wait ARQ**:
 
-It is an error-control technique in which:
+- The sender sends one frame.
+- The sender waits for an acknowledgement.
+- The next frame is sent only after receiving the acknowledgement.
+- If the acknowledgement is missing or negative, the frame is retransmitted.
 
-- The sender transmits data
-- The receiver sends an acknowledgement
-- The sender retransmits lost or unacknowledged data
+This is a simple but slow protocol because only one frame is sent at a time.
 
-## 7.3 What is Stop-and-Wait ARQ?
+### Algorithm
 
-In Stop-and-Wait:
+1. Read the total number of frames.
+2. Send frame `i`.
+3. Read the acknowledgement.
+4. If acknowledgement is `y`, move to the next frame.
+5. If acknowledgement is `n`:
+   - Declare that the acknowledgement was not received.
+   - Resend the frame.
+   - Ask for a new acknowledgement.
+6. If the second acknowledgement is `n`, stop the transmission.
+7. Continue until all frames are transmitted.
 
-1. Sender sends one frame.
-2. Sender waits for an acknowledgement.
-3. If acknowledgement is received, the next frame is sent.
-4. If acknowledgement is not received, the frame is retransmitted.
-
-## 7.4 Complete Program
+### Program
 
 ```c
 #include <stdio.h>
@@ -1046,59 +1011,11 @@ int main()
     }
 
     printf("\n\nTransmission completed.");
-
     return 0;
 }
 ```
 
-## 7.5 Variable Explanation
-
-| Variable | Purpose |
-|---|---|
-| `n` | Number of frames |
-| `i` | Frame number |
-| `ack` | Stores the acknowledgement value |
-
-## 7.6 Acknowledgement
-
-If the user enters:
-
-```text
-y
-Y
-```
-
-the acknowledgement is considered received.
-
-If the user enters:
-
-```text
-n
-N
-```
-
-or any non-`y` value, the frame is retransmitted.
-
-## 7.7 Execution Flow
-
-1. Enter the number of frames.
-2. Send frame 1.
-3. Ask for acknowledgement.
-4. If received, send the next frame.
-5. If not received:
-   - Print retransmission message
-   - Resend the frame
-   - Ask for acknowledgement again
-6. If still not acknowledged, stop transmission.
-7. If all frames complete, print transmission completed.
-
-## 7.8 Why Is There a Second Attempt?
-
-Stop-and-Wait ARQ may retransmit a frame when it is lost or its acknowledgement is lost.
-
-The program gives one retransmission attempt.
-
-## 7.9 Example Output
+### Output
 
 ```text
 Enter number of frames: 3
@@ -1121,80 +1038,49 @@ Acknowledgement received for Frame 3
 Transmission completed.
 ```
 
-## 7.10 Advantages
+### Result
 
-- Simple implementation
-- Reliable
-- Easy to understand
-- Requires little buffering
-
-## 7.11 Disadvantages
-
-- Low channel utilization
-- Sender waits for every acknowledgement
-- Slow for networks with high delay
-- Inefficient for large data transfer
+Stop-and-Wait ARQ was simulated. Lost frames were retransmitted.
 
 ---
 
-# Experiment 8: Go-Back-N and Selective Repeat ARQ
+## Practical 8: Go-Back-N and Selective Repeat ARQ
 
-The file also lists:
+The original source contains two ARQ programs:
 
-- Go-Back-N ARQ
-- Selective Repeat ARQ
+1. Go-Back-N ARQ
+2. Selective Repeat ARQ
 
-However, the supplied code contains several syntax errors. The expected concepts are explained below.
+### 8A: Go-Back-N ARQ Protocol
 
-## 8.1 Sliding Window
+#### Aim
 
-Both protocols use a sliding window.
+To simulate the Go-Back-N Automatic Repeat Request protocol.
 
-A window is the number of frames the sender may send before waiting for acknowledgements.
+#### Theory
 
-Example:
+In **Go-Back-N ARQ**:
 
-```text
-Window size = 4
-Frames sent: 0 1 2 3
-```
+- The sender sends several frames within a window.
+- Frames are numbered.
+- The receiver expects frames in sequence.
+- If one frame is lost, the sender retransmits the lost frame and all subsequent frames in the window.
+- The receiver discards out-of-order frames.
 
----
+#### Algorithm
 
-# Experiment 8.2: Go-Back-N ARQ
+1. Read the total number of frames.
+2. Read the window size.
+3. Enter the frame number to be lost.
+4. Divide frames into windows.
+5. Send all frames in the window.
+6. If a frame is lost:
+   - Display the lost frame.
+   - Discard subsequent frames in that window.
+   - Retransmit the lost frame and all following frames.
+7. Repeat until all frames are transmitted.
 
-## Objective
-
-To simulate the **Go-Back-N Automatic Repeat Request** protocol and demonstrate retransmission.
-
-## Theory
-
-Go-Back-N ARQ allows the sender to transmit several frames continuously within a window.
-
-If a frame is lost or damaged:
-
-- The lost frame is not acknowledged
-- Frames after the lost frame are considered incorrect or discarded
-- The sender retransmits the lost frame and all subsequent frames in the window
-
-Example:
-
-```text
-Total frames = 6
-Window size = 3
-Lost frame = 1
-```
-
-```text
-First transmission:  0 1 2
-Second transmission: 1 2
-```
-
-Frame `0` is accepted. Frame `1` is lost. Frame `2` is discarded even if received.
-
----
-
-## C Program
+#### Program
 
 ```c
 #include <stdio.h>
@@ -1202,7 +1088,6 @@ Frame `0` is accepted. Frame `1` is lost. Frame `2` is discarded even if receive
 int main()
 {
     int n, window, lost;
-    int i, j, k, end;
 
     printf("Enter total number of frames: ");
     scanf("%d", &n);
@@ -1210,394 +1095,91 @@ int main()
     printf("Enter window size: ");
     scanf("%d", &window);
 
-    printf("Enter frame number to simulate loss (0 to %d): ",
-           n - 1);
+    printf("Enter frame number to simulate loss (0 to %d): ", n - 1);
     scanf("%d", &lost);
 
     printf("\n--- Go-Back-N ARQ ---\n");
 
-    for (i = 0; i < n; i += window)
+    for (int i = 0; i < n; i += window)
     {
-        end = i + window;
+        int end = i + window;
 
         if (end > n)
             end = n;
 
         printf("\nSending frames: ");
 
-        for (j = i; j < end; j++)
-        {
+        for (int j = i; j < end; j++)
             printf("%d ", j);
-        }
 
         printf("\n");
 
-        for (j = i; j < end; j++)
+        for (int j = i; j < end; j++)
         {
             if (j == lost)
             {
                 printf("Frame %d lost!\n", j);
-                printf("Receiver discards subsequent frames "
-                       "in this window.\n");
-
+                printf("Receiver discards subsequent frames in this window.\n");
                 printf("Retransmitting frames: ");
 
-                for (k = j; k < end; k++)
-                {
+                for (int k = j; k < end; k++)
                     printf("%d ", k);
-                }
 
                 printf("\n");
 
-                for (k = j; k < end; k++)
-                {
+                for (int k = j; k < end; k++)
                     printf("Frame %d received successfully.\n", k);
-                }
 
                 break;
             }
-            else if (j < lost)
-            {
-                printf("Frame %d received. ACK %d received.\n",
-                       j, j);
-            }
-            else
+            else if (j > lost)
             {
                 printf("Frame %d discarded by receiver.\n", j);
             }
+            else
+            {
+                printf("Frame %d received. ACK %d received.\n", j, j);
+            }
         }
     }
-    
-    printf("\nTransmission simulation completed.\n");
 
+    printf("\nTransmission simulation completed.\n");
     return 0;
 }
 ```
 
 ---
 
-## Variable Explanation
+### 8B: Selective Repeat ARQ Protocol
 
-| Variable | Purpose |
-|---|---|
-| `n` | Total number of frames |
-| `window` | Number of frames sent in one window |
-| `lost` | Frame number that is lost |
-| `i` | Starts each window |
-| `j` | Processes frames in the current window |
-| `k` | Processes retransmitted frames |
-| `end` | Ending index of the current window |
+#### Aim
 
----
+To simulate the Selective Repeat Automatic Repeat Request protocol.
 
-## Header File
+#### Theory
 
-```c
-#include <stdio.h>
-```
+In **Selective Repeat ARQ**:
 
-The `<stdio.h>` header provides:
+- Several frames are sent within a window.
+- Individual lost or damaged frames are detected.
+- Only the lost frame is retransmitted.
+- Successfully received frames are kept in the receiver buffer.
+- Out-of-order frames are stored until missing frames arrive.
 
-- `printf()` — displays output
-- `scanf()` — receives input
+#### Algorithm
 
----
+1. Read the total number of frames.
+2. Read the window size.
+3. Enter the frame number to simulate loss.
+4. Divide frames into windows.
+5. Send all frames in the window.
+6. If a frame is lost:
+   - Do not send an acknowledgement.
+   - Keep the remaining correctly received frames.
+7. Retransmit only the lost frame.
+8. Repeat until all windows are processed.
 
-## Working
-
-### Step 1: Read the number of frames
-
-```c
-scanf("%d", &n);
-```
-
-Stores the total number of frames in `n`.
-
-Example:
-
-```text
-n = 6
-```
-
-### Step 2: Read the window size
-
-```c
-scanf("%d", &window);
-```
-
-Stores how many frames are sent together.
-
-Example:
-
-```text
-window = 3
-```
-
-### Step 3: Read the lost frame number
-
-```c
-scanf("%d", &lost);
-```
-
-Stores the frame number that will simulate a lost frame.
-
-Example:
-
-```text
-lost = 1
-```
-
-### Step 4: Divide frames into windows
-
-```c
-for (i = 0; i < n; i += window)
-```
-
-The loop moves from:
-
-```text
-0 to window
-window to 2 × window
-and so on
-```
-
-Example with `n = 6` and `window = 3`:
-
-```text
-Window 1: 0 1 2
-Window 2: 3 4 5
-```
-
-### Step 5: Calculate the end of the window
-
-```c
-end = i + window;
-```
-
-Example:
-
-```text
-i = 0
-window = 3
-end = 3
-```
-
-The actual frames sent are:
-
-```text
-0, 1, 2
-```
-
-### Step 6: Adjust the final window
-
-```c
-if (end > n)
-    end = n;
-```
-
-This prevents frames outside the available range from being processed.
-
-Example:
-
-```text
-n = 5
-window = 3
-```
-
-The windows are:
-
-```text
-0 1 2
-3 4
-```
-
-### Step 7: Display the frames
-
-```c
-for (j = i; j < end; j++)
-{
-    printf("%d ", j);
-}
-```
-
-This prints every frame in the current window.
-
-### Step 8: Simulate frame loss
-
-```c
-if (j == lost)
-```
-
-If the current frame number matches `lost`, the frame is considered lost.
-
-The program prints:
-
-```text
-Frame 1 lost!
-Receiver discards subsequent frames in this window.
-```
-
-### Step 9: Retransmit frames
-
-```c
-for (k = j; k < end; k++)
-{
-    printf("%d ", k);
-}
-```
-
-All frames from the lost frame until the end of the window are retransmitted.
-
-Example:
-
-```text
-Lost frame = 1
-Window = 0 1 2
-```
-
-Retransmission:
-
-```text
-1 2
-```
-
-### Step 10: Stop processing the old window
-
-```c
-break;
-```
-
-The `break` stops the inner loop after detecting and retransmitting the lost frame.
-
----
-
-## Execution Example
-
-### Input
-
-```text
-Enter total number of frames: 6
-Enter window size: 3
-Enter frame number to simulate loss (0 to 5): 1
-```
-
-### Output
-
-```text
---- Go-Back-N ARQ ---
-
-Sending frames: 0 1 2
-Frame 0 received. ACK 0 received.
-Frame 1 lost!
-Receiver discards subsequent frames in this window.
-Retransmitting frames: 1 2
-Frame 1 received successfully.
-Frame 2 received successfully.
-
-Sending frames: 3 4 5
-Frame 3 received. ACK 3 received.
-Frame 4 received. ACK 4 received.
-Frame 5 received. ACK 5 received.
-
-Transmission simulation completed.
-```
-
----
-
-## Logic
-
-```text
-Sender sends: 0 1 2
-
-Frame 0 -> Received successfully
-Frame 1 -> Lost
-Frame 2 -> Received but discarded
-
-Sender retransmits: 1 2
-```
-
----
-
-## Advantages
-
-- Simple receiver implementation
-- Multiple frames can be sent in one window
-- Uses sequence numbers for error control
-- Better channel utilization than Stop-and-Wait
-
-## Disadvantages
-
-- Retransmits correctly received frames
-- Wastes bandwidth
-- Lower efficiency than Selective Repeat
-- Receiver discards frames received after the lost frame
-
----
-
-## Viva Questions
-
-### What is Go-Back-N ARQ?
-
-It is a sliding-window protocol in which the sender retransmits the lost frame and all following frames in the current window.
-
-### What is a sliding window?
-
-A sliding window is the maximum number of frames that can be transmitted before waiting for acknowledgements.
-
-### What happens when a frame is lost?
-
-The lost frame and every frame after it in the window are retransmitted.
-
-### Why are subsequent frames discarded?
-
-Because they arrive after an expected lost frame. The receiver cannot accept the order until the missing frame is received.
-
-### What is the difference between Go-Back-N and Stop-and-Wait?
-
-Stop-and-Wait sends only one frame at a time and waits for acknowledgement.
-
-Go-Back-N sends multiple frames in a window.
-
-### What is the difference between Go-Back-N and Selective Repeat?
-
-Go-Back-N retransmits the lost frame and subsequent frames.
-
-Selective Repeat retransmits only the lost frame.
-
-### What is a window size?
-
-It is the number of frames the sender is allowed to transmit before stopping or waiting for acknowledgements.
-
----
-
-# Experiment 8.3: Selective Repeat ARQ
-
-## Objective
-
-To simulate the **Selective Repeat Automatic Repeat Request** protocol and demonstrate retransmission.
-
-## Theory
-
-Selective Repeat ARQ sends several frames continuously in a window.
-
-If a frame is lost or damaged:
-
-- Only that frame is retransmitted
-- Successfully received frames are retained
-- Out-of-order frames are stored by the receiver
-- Frames are delivered in correct order
-
-Example:
-
-```text
-Window: 0 1 2
-Lost frame: 1
-Retransmit only: 1
-```
-
----
-
-## C Program
+#### Program
 
 ```c
 #include <stdio.h>
@@ -1605,7 +1187,6 @@ Retransmit only: 1
 int main()
 {
     int n, window, lost;
-    int i, j, end;
 
     printf("Enter total number of frames: ");
     scanf("%d", &n);
@@ -1613,29 +1194,26 @@ int main()
     printf("Enter window size: ");
     scanf("%d", &window);
 
-    printf("Enter frame number to simulate loss (0 to %d): ",
-           n - 1);
+    printf("Enter frame number to simulate loss (0 to %d): ", n - 1);
     scanf("%d", &lost);
 
     printf("\n--- Selective Repeat ARQ ---\n");
 
-    for (i = 0; i < n; i += window)
+    for (int i = 0; i < n; i += window)
     {
-        end = i + window;
+        int end = i + window;
 
         if (end > n)
             end = n;
 
         printf("\nSending frames: ");
 
-        for (j = i; j < end; j++)
-        {
+        for (int j = i; j < end; j++)
             printf("%d ", j);
-        }
 
         printf("\n");
 
-        for (j = i; j < end; j++)
+        for (int j = i; j < end; j++)
         {
             if (j == lost)
             {
@@ -1643,205 +1221,635 @@ int main()
             }
             else
             {
-                printf("Frame %d received. ACK %d received.\n",
-                       j, j);
+                printf("Frame %d received. ACK %d received.\n", j, j);
             }
         }
 
         if (lost >= i && lost < end)
         {
             printf("Retransmitting only frame %d.\n", lost);
-            printf("Frame %d received successfully. "
-                   "ACK %d received.\n",
-                   lost, lost);
+            printf("Frame %d received successfully. ACK %d received.\n", lost, lost);
         }
     }
 
     printf("\nTransmission simulation completed.\n");
-
     return 0;
 }
 ```
 
----
-
-## Variable Explanation
-
-| Variable | Purpose |
-|---|---|
-| `n` | Total number of frames |
-| `window` | Size of each transmission window |
-| `lost` | Lost frame number |
-| `i` | Start of the current window |
-| `j` | Processes frames in the window |
-| `end` | End of the current window |
-
----
-
-## Working
-
-### Divide frames into windows
-
-```c
-for (i = 0; i < n; i += window)
-```
-
-For:
-
-```text
-n = 6
-window = 3
-```
-
-the windows are:
-
-```text
-0 1 2
-3 4 5
-```
-
-### Check whether the frame is lost
-
-```c
-if (j == lost)
-```
-
-The lost frame is not acknowledged.
-
-For every other frame:
-
-```c
-else
-{
-    printf("Frame %d received. ACK %d received.\n", j, j);
-}
-```
-
-the frame is considered successfully received.
-
-### Retransmit only the lost frame
-
-```c
-if (lost >= i && lost < end)
-```
-
-This condition checks whether the lost frame belongs to the current window.
-
-```c
-printf("Retransmitting only frame %d.\n", lost);
-```
-
-Only the lost frame is retransmitted.
-
----
-
-## Execution Example
-
-### Input
-
-```text
-Enter total number of frames: 6
-Enter window size: 3
-Enter frame number to simulate loss (0 to 5): 1
-```
-
-### Output
-
-```text
---- Selective Repeat ARQ ---
-
-Sending frames: 0 1 2
-Frame 0 received. ACK 0 received.
-Frame 1 lost! No ACK received.
-Frame 2 received. ACK 2 received.
-Retransmitting only frame 1.
-Frame 1 received successfully. ACK 1 received.
-
-Sending frames: 3 4 5
-Frame 3 received. ACK 3 received.
-Frame 4 received. ACK 4 received.
-Frame 5 received. ACK 5 received.
-
-Transmission simulation completed.
-```
-
----
-
-## Logic
-
-```text
-Sender sends: 0 1 2
-
-Frame 0 -> Accepted
-Frame 1 -> Lost
-Frame 2 -> Accepted
-
-Sender retransmits only: 1
-```
-
----
-
-## Advantages
-
-- Only lost frames are retransmitted
-- Efficient use of bandwidth
-- Higher throughput than Go-Back-N
-- Successfully received out-of-order frames are preserved
-
-## Disadvantages
-
-- Receiver is more complex
-- Requires receiver buffering
-- Individual acknowledgements are required
-- Frames must be reordered before delivery
-
----
-
-## Viva Questions
-
-### What is Selective Repeat ARQ?
-
-Selective Repeat ARQ retransmits only damaged or lost frames while successfully received frames are retained.
-
-### What happens to correctly received frames after a lost frame?
-
-They are stored in the receiver buffer and delivered in correct order when the missing frame arrives.
-
-### What is the main advantage of Selective Repeat?
-
-It avoids retransmitting frames that were received successfully.
-
-### Is Go-Back-N more complex or Selective Repeat?
-
-Selective Repeat is more complex because it requires buffering and individual frame tracking.
-
-### What is the main disadvantage of Selective Repeat?
-
-It requires more receiver memory and more complex sequence control.
-
----
-
-# Go-Back-N vs Selective Repeat
+### Difference Between Go-Back-N and Selective Repeat
 
 | Feature | Go-Back-N | Selective Repeat |
 |---|---|---|
-| Lost frame retransmission | Lost frame and later frames | Lost frame only |
-| Receiver complexity | Low | High |
-| Sender complexity | Moderate | High |
-| Buffer requirement | Low | High |
-| Bandwidth utilization | Moderate | High |
-| Out-of-order frames | Discarded | Buffered |
-| Retransmission efficiency | Lower | Higher |
-| ACK | Cumulative or individual | Individual |
+| Retransmission | Lost frame and all subsequent frames | Only the lost frame |
+| Receiver buffer | Discards out-of-order frames | Stores out-of-order frames |
+| Window management | Sender retransmits a complete sequence | Sender retransmits only damaged frames |
+| Efficiency | Lower | Higher |
+| Complexity | Lower | Higher |
+| Band width | Wastes more bandwidth | Saves bandwidth |
 
 ---
 
-# Final Viva Answer
+## Practical 9: Study of IPv4 and IPv6
 
-## Go-Back-N
+### 1. IP Address
 
-> When a frame is lost in Go-Back-N ARQ, the sender retransmits the lost frame and all following frames in the same window.
+An **IP address** is a logical address used to identify a device on a network.
 
-## Selective Repeat
+It has two main functions:
 
-> When a frame is lost in Selective Repeat ARQ, the sender retransmits only that frame. The receiver stores and buffers other correctly received frames.
+- Identifies the host
+- Identifies the network
+
+### 2. IPv4
+
+**IPv4** stands for Internet Protocol version 4.
+
+#### Characteristics
+
+- 32-bit address
+- Usually written in dotted decimal notation
+- Contains four octets
+- Each octet is from 0 to 255
+- Address format: `A.B.C.D`
+- Provides approximately 4.3 billion addresses
+
+**Example:**
+
+```text
+192.168.1.10
+```
+
+Each section is called an octet.
+
+```text
+192 . 168 . 1 . 10
+11000000.10101000.00000001.00001010
+```
+
+#### IPv4 Address Classes
+
+| Class | Starting bits | Range | Purpose |
+|---|---|---:|---|
+| A | 0 | 0.0.0.0 to 127.255.255.255 | Very large networks |
+| B | 10 | 128.0.0.0 to 191.255.255.255 | Medium networks |
+| C | 110 | 192.0.0.0 to 223.255.255.255 | Small networks |
+| D | 1110 | 224.0.0.0 to 239.255.255.255 | Multicast |
+| E | 1111 | 240.0.0.0 to 255.255.255.255 | Reserved |
+
+#### Types of IPv4 Addresses
+
+- Public address
+- Private address
+- Loopback address
+- Multicast address
+- Broadcast address
+- Automatic Private IP Addressing address
+- Link-local address
+
+#### Private IPv4 Ranges
+
+| Range |
+|---|
+| 10.0.0.0 to 10.255.255.255 |
+| 172.16.0.0 to 172.31.255.255 |
+| 192.168.0.0 to 192.168.255.255 |
+
+#### Special IPv4 Addresses
+
+- `127.0.0.1`: Loopback address
+- `0.0.0.0`: Unspecified address
+- `255.255.255.255`: Limited broadcast
+- `169.254.0.0/16`: APIPA/link-local range
+- `224.0.0.0/4`: Multicast range
+
+#### Subnet Mask
+
+A **subnet mask** separates the network portion and host portion of an IP address.
+
+**Example:**
+
+```text
+IP address:    192.168.1.10
+Subnet mask:   255.255.255.0
+Network:       192.168.1.0
+Host:          192.168.1.10
+Broadcast:     192.168.1.255
+```
+
+#### IPv4 Limitations
+
+- Limited address space
+- Address exhaustion
+- Complex routing tables
+- Security is not built directly into IPv4
+- NAT is often required
+- Fragmentation is more difficult to manage
+- Manual or DHCP-based configuration is often required
+
+---
+
+### 3. IPv6
+
+**IPv6** stands for Internet Protocol version 6.
+
+#### Characteristics
+
+- 128-bit address
+- Written in hexadecimal
+- Address groups are separated by colons
+- Provides a much larger address space
+- Designed to replace IPv4
+- Uses improved packet headers
+- Supports auto-configuration
+- Has built-in support for security through IPsec
+- No traditional broadcast in IPv6
+
+**Example:**
+
+```text
+2001:0db8:85a3:0000:0000:8a2e:0370:7334
+```
+
+#### IPv6 Address Compression
+
+Long sequences of consecutive zero groups can be represented using `::`.
+
+**Example:**
+
+```text
+2001:0db8:0000:0000:0000:0000:0000:0001
+```
+
+can be shortened as:
+
+```text
+2001:db8::1
+```
+
+Leading zeros inside a group may also be omitted.
+
+#### IPv6 Address Parts
+
+An IPv6 address consists of:
+
+- Network or subnet prefix
+- Interface identifier
+
+**Example:**
+
+```text
+2001:db8:abcd:0012::/64
+```
+
+`/64` represents 64 bits of network prefix.
+
+#### Types of IPv6 Addresses
+
+- Global unicast address
+- Link-local address
+- Unique local address
+- Multicast address
+- Loopback address
+- Unspecified address
+- Unicast address
+- Anycast address
+
+#### Important IPv6 Addresses
+
+- `::1`: Loopback
+- `::`: Unspecified address
+- `fe80::/10`: Link-local
+- `fc00::/7`: Unique local
+- `ff00::/8`: Multicast
+- `2000::/3`: Global unicast range
+
+#### IPv6 Advantages
+
+- Very large address space
+- Efficient routing
+- Simplified header
+- Better support for mobility
+- Stateless address configuration
+- Security support
+- No NAT is generally required
+- Better multicast support
+- Better end-to-end communication
+
+---
+
+### 4. Comparison of IPv4 and IPv6
+
+| Feature | IPv4 | IPv6 |
+|---|---|---|
+| Address size | 32-bit | 128-bit |
+| Format | Dotted decimal | Hexadecimal |
+| Example | 192.168.1.1 | 2001:db8::1 |
+| Address count | Approximately 4.3 billion | Approximately $3.4 \times 10^{38}$ addresses |
+| Subnet mask | Uses separate subnet mask | Uses prefix length |
+| Header | More complex | Simplified |
+| Broadcast | Supported | Not normally used |
+| Configuration | Manual or DHCP | DHCPv6 or SLAAC |
+| NAT | Commonly used | Usually unnecessary |
+| Security | Optional IPsec support | IPsec available |
+| Fragmentation | By routers and sender | Mainly by sender |
+| ARP | Uses ARP | Uses Neighbor Discovery |
+| DNS records | A record | AAAA record |
+
+---
+
+### 5. IPv4 to IPv6 Transition Methods
+
+- Dual stack
+- Tunneling
+- Network Address Translation – Protocol Translation
+- 6to4 tunneling
+- ISATAP
+- Teredo
+- NAT64
+
+**Dual stack:** A device uses both IPv4 and IPv6.
+
+**Tunneling:** IPv6 packets are carried inside IPv4 packets or vice versa.
+
+**Translation:** One IP protocol is translated into the other.
+
+---
+
+### 6. Viva Questions and Answers
+
+**Q1. What is an IP address?**  
+An IP address is a logical address that identifies a device and a network.
+
+**Q2. What is IPv4?**  
+IPv4 is a 32-bit Internet Protocol address format.
+
+**Q3. What is IPv6?**  
+IPv6 is a 128-bit Internet Protocol address format.
+
+**Q4. Why was IPv6 introduced?**  
+IPv6 was introduced to provide a much larger address space and improve network features.
+
+**Q5. Which is an IPv4 example?**  
+`192.168.1.1`
+
+**Q6. Which is an IPv6 example?**  
+`2001:db8::1`
+
+**Q7. What is loopback IPv4?**  
+`127.0.0.1`
+
+**Q8. What is loopback IPv6?**  
+`::1`
+
+**Q9. What is subnet mask?**  
+It separates the network and host portions of an IPv4 address.
+
+**Q10. What is prefix length?**  
+It indicates how many leading bits belong to the network portion.
+
+**Q11. What DNS record stores an IPv6 address?**  
+AAAA record.
+
+**Q12. What DNS record stores an IPv4 address?**  
+A record.
+
+---
+
+## Practical 10: TCP and UDP with Applications
+
+### 1. Transport Layer
+
+The **transport layer** provides communication between applications running on different devices.
+
+Its main functions are:
+
+- Process-to-process communication
+- Segmentation
+- Reassembly
+- Flow control
+- Error control
+- Multiplexing
+- Demultiplexing
+- Port-based addressing
+
+### 2. TCP
+
+**TCP** stands for Transmission Control Protocol.
+
+It is a **connection-oriented**, reliable transport protocol.
+
+#### TCP Characteristics
+
+- Reliable delivery
+- Connection-oriented
+- Ordered data delivery
+- Error checking
+- Flow control
+- Congestion control
+- Full-duplex communication
+- Acknowledgements
+- Retransmission
+- Sequenced segments
+- Uses three-way handshake
+- Slower than UDP where reliability overhead is present
+
+#### TCP Three-Way Handshake
+
+1. The client sends a `SYN` segment.
+2. The server sends `SYN-ACK`.
+3. The client sends `ACK`.
+
+After this process, a TCP connection is established.
+
+#### TCP Connection Termination
+
+TCP connections are normally closed using a four-step process:
+
+1. FIN
+2. ACK
+3. FIN
+4. ACK
+
+A client or server can initiate connection termination.
+
+#### TCP Header Fields
+
+Important TCP header fields include:
+
+- Source port
+- Destination port
+- Sequence number
+- Acknowledgement number
+- Header length
+- Control flags
+- Window size
+- Checksum
+- Urgent pointer
+- Options
+
+#### TCP Applications
+
+- Web browsing using HTTP/HTTPS
+- Email using SMTP
+- Email retrieval using POP3
+- Email synchronization using IMAP
+- File transfer using FTP
+- Secure remote login using SSH
+- Remote desktop
+- Database communication
+- DNS zone transfer
+- Downloading files
+
+### 3. UDP
+
+**UDP** stands for User Datagram Protocol.
+
+It is a **connectionless** and unreliable transport protocol.
+
+#### UDP Characteristics
+
+- No connection establishment
+- No retransmission
+- No acknowledgements
+- No guaranteed delivery
+- No guaranteed order
+- No flow control
+- No congestion control
+- Smaller header
+- Faster transmission
+- Low overhead
+- Supports broadcast and multicast
+- Suitable for real-time applications
+
+#### UDP Header Fields
+
+- Source port
+- Destination port
+- Length
+- Checksum
+
+#### UDP Applications
+
+- Video streaming
+- Voice over IP
+- Online games
+- DNS queries
+- DHCP
+- TFTP
+- SNMP
+- IPTV
+- Video conferencing
+- Live broadcast
+- Multicast applications
+- IoT communication
+
+---
+
+### 4. Comparison of TCP and UDP
+
+| Feature | TCP | UDP |
+|---|---|---|
+| Full form | Transmission Control Protocol | User Datagram Protocol |
+| Connection | Connection-oriented | Connectionless |
+| Reliability | Reliable | Unreliable |
+| Data order | Ordered | No guarantee |
+| Acknowledgement | Used | Not used |
+| Retransmission | Used | Not used |
+| Header size | 20 bytes minimum | 8 bytes |
+| Flow control | Yes | No |
+| Congestion control | Yes | No |
+| Error control | Yes | Basic checksum |
+| Speed | Slower | Faster |
+| Transmission unit | Segment | Datagram |
+| Suitable for | Reliable transfer | Real-time transfer |
+| Applications | HTTP, FTP, SMTP | DNS, DHCP, VoIP |
+| Broadcast | Not supported directly | Supported |
+| Security | TLS is used separately | DTLS or application security may be used |
+
+---
+
+### 5. TCP Applications
+
+#### HTTP and HTTPS
+
+Used for web communication.
+
+- HTTP uses port 80.
+- HTTPS uses port 443.
+- HTTPS provides secure communication using TLS.
+
+#### FTP
+
+Used to upload and download files.
+
+- FTP control connection: port 21
+- FTP data connection: port 20
+- FTP uses TCP
+
+#### SMTP
+
+Used to send email.
+
+- SMTP: port 25
+- Submission: port 587
+- SMTPS: port 465
+
+#### POP3
+
+Downloads email from a server to a client.
+
+- POP3: port 110
+- POP3S: port 995
+
+#### IMAP
+
+Stores and manages email on a server.
+
+- IMAP: port 143
+- IMAPS: port 993
+
+#### SSH
+
+Provides a secure encrypted remote login.
+
+- SSH: port 22
+
+#### Telnet
+
+Provides remote login but is insecure.
+
+- Telnet: port 23
+
+---
+
+### 6. UDP Applications
+
+#### DNS
+
+A DNS query usually uses UDP when the request and response are small.
+
+- DNS: port 53
+- TCP may be used for large responses or zone transfers
+
+#### DHCP
+
+Automatically assigns IP address information.
+
+- DHCP client: port 68
+- DHCP server: port 67
+
+#### VoIP
+
+Sends real-time voice packets.
+
+- UDP is preferred because delay is more undesirable than occasional packet loss
+- SIP is used for call setup
+- RTP carries voice media
+
+#### Streaming
+
+UDP can reduce delay and supports real-time delivery, although packet loss may reduce quality.
+
+#### Online Gaming
+
+UDP is useful because the latest game state is more important than retransmitting every old packet.
+
+#### SNMP
+
+Used to manage and monitor network devices.
+
+- SNMP: port 161
+- SNMP trap: port 162
+
+---
+
+### 7. Ports
+
+A **port number** identifies a specific application or process.
+
+**Types of port numbers:**
+
+- Well-known ports: 0 to 1023
+- Registered ports: 1024 to 49151
+- Dynamic/private ports: 49152 to 65535
+
+**Examples:**
+
+| Service | Port | Protocol |
+|---|---:|---|
+| HTTP | 80 | TCP |
+| HTTPS | 443 | TCP |
+| FTP | 21 | TCP |
+| SSH | 22 | TCP |
+| SMTP | 25 | TCP |
+| DNS | 53 | TCP/UDP |
+| DHCP | 67/68 | UDP |
+| POP3 | 110 | TCP |
+| IMAP | 143 | TCP |
+| SNMP | 161/162 | UDP |
+| TFTP | 69 | UDP |
+
+---
+
+### 8. Viva Questions and Answers
+
+**Q1. What is TCP?**  
+TCP is a connection-oriented and reliable transport protocol.
+
+**Q2. What is UDP?**  
+UDP is a connectionless and fast transport protocol.
+
+**Q3. Which protocol is reliable: TCP or UDP?**  
+TCP is reliable.
+
+**Q4. Which protocol is faster: TCP or UDP?**  
+UDP is generally faster because it has less overhead.
+
+**Q5. Which protocol is used for live video?**  
+UDP is commonly used because low delay is important.
+
+**Q6. Which protocol is used for web browsing?**  
+TCP is used, usually through HTTP or HTTPS.
+
+**Q7. Does UDP provide reliable delivery?**  
+No. UDP does not guarantee delivery.
+
+**Q8. What is a port number?**  
+A port number identifies an application or process on a host.
+
+**Q9. What is the size of a UDP header?**  
+A UDP header is 8 bytes.
+
+**Q10. What is the minimum TCP header size?**  
+The minimum TCP header size is 20 bytes.
+
+**Q11. What is a three-way handshake?**  
+It is the TCP process used to establish a connection using SYN, SYN-ACK, and ACK.
+
+**Q12. Why is UDP preferred for DNS queries?**  
+DNS queries are small and require low delay.
+
+**Q13. Why is TCP used for file transfer?**  
+All file data must arrive completely and in the correct order.
+
+**Q14. What is the port for HTTP?**  
+Port 80.
+
+**Q15. What is the port for HTTPS?**  
+Port 443.
+
+**Q16. What is the port for DNS?**  
+Port 53.
+
+**Q17. What is flow control?**  
+It prevents a sender from sending data faster than the receiver can process it.
+
+**Q18. What is congestion control?**  
+It prevents the network from being overloaded by excessive traffic.
+
+**Q19. What is a segment?**  
+A TCP data unit is called a segment.
+
+**Q20. What is a datagram?**  
+A UDP data unit is called a datagram.
